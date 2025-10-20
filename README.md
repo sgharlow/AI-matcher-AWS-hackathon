@@ -285,8 +285,8 @@ export AWS_PROFILE=your-profile
 ### Step 1: Clone and Setup
 
 ```bash
-git clone https://github.com/yourusername/content-analyzer.git
-cd content-analyzer
+git clone https://github.com/sgharlow/AI-matcher-AWS-hackathon.git
+cd AI-matcher-AWS-hackathon
 
 # Install Python dependencies
 pip install -r requirements.txt

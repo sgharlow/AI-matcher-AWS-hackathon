@@ -182,7 +182,7 @@
   "https://pytorch.org/tutorials/beginner/basics/tensorqs_tutorial.html"}'
 
   GitHub Repository:
-  [Your GitHub URL - make it public]
+  https://github.com/sgharlow/AI-matcher-AWS-hackathon
 
   Documentation:
   - README: Complete quick start and architecture
@@ -244,12 +244,12 @@
 
   ## 8. URL to your PUBLIC code repository
 
-  [Your GitHub repository URL]
+  https://github.com/sgharlow/AI-matcher-AWS-hackathon
 
   Note: Make sure the repository is PUBLIC before submitting!
 
-  Example structure:
-  https://github.com/[your-username]/learning-path-matcher
+  Repository structure:
+  https://github.com/sgharlow/AI-matcher-AWS-hackathon
 
   ## 9. Testing Instructions for Application
 
@@ -379,8 +379,8 @@
 
   Run Full Test Suite
 
-  git clone [your-repo]
-  cd learning-path-matcher
+  git clone https://github.com/sgharlow/AI-matcher-AWS-hackathon.git
+  cd AI-matcher-AWS-hackathon
   pip install -r requirements.txt
 
   # Run all 65 tests (requires deployed API)
@@ -416,7 +416,7 @@
   Support
 
   For issues or questions:
-  - GitHub Issues: [your-repo]/issues
+  - GitHub Issues: https://github.com/sgharlow/AI-matcher-AWS-hackathon/issues
   - Documentation: See README.md and docs/
 
   ## 10. Architecture Diagram (REQUIRED)
