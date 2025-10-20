@@ -1,0 +1,1 @@
+{"statusCode": 200, "body": "{\"status\": \"skipped\", \"message\": \"Database already contains 159 learning paths\", \"paths_seeded\": 0, \"embeddings_generated\": 0}"}

@@ -1,0 +1,1152 @@
+{
+  "summary": {
+    "total_tested": 50,
+    "successful": 39,
+    "skipped": 8,
+    "failed": 3,
+    "unique_paths_covered": 22,
+    "avg_confidence": 0.7494871794871795,
+    "avg_response_time": 11.159064617156982
+  },
+  "learning_paths_coverage": {
+    "Python Programming for Machine Learning": 4,
+    "Neural Network Architecture Design": 3,
+    "Deep Learning Optimization Techniques": 3,
+    "Text Classification and Categorization": 2,
+    "Image Classification and Recognition": 1,
+    "Convolutional Neural Networks for Vision": 2,
+    "Linear Models and Regression": 2,
+    "Large Language Model Fundamentals": 2,
+    "Attention Mechanisms and Transformers": 1,
+    "Fine-Tuning Language Models": 1,
+    "Tree-Based Methods and Ensembles": 2,
+    "Supervised Learning Foundations": 2,
+    "Clustering Algorithms and Applications": 1,
+    "Serverless Machine Learning": 1,
+    "Recurrent Networks for Sequential Data": 1,
+    "Natural Language Understanding": 1,
+    "Model Deployment Strategies": 1,
+    "Ethical AI Development": 1,
+    "Mathematical Foundations for AI": 3,
+    "Statistical Methods for Machine Learning": 3,
+    "Entertainment and Media AI": 1,
+    "Transfer Learning and Domain Adaptation": 1
+  },
+  "detailed_results": [
+    {
+      "url": "https://pytorch.org/tutorials/beginner/basics/tensorqs_tutorial.html",
+      "platform": "PyTorch",
+      "topic": "Tensors/Fundamentals",
+      "response_time": 0.7332005500793457,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Python Programming for Machine Learning",
+      "confidence": 0.73,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Python Programming for Machine Learning",
+          "confidence": 0.73
+        },
+        {
+          "learning_path": "Variational Autoencoders and Generative Models",
+          "confidence": 0.61
+        },
+        {
+          "learning_path": "Video Generation and Manipulation",
+          "confidence": 0.59
+        }
+      ]
+    },
+    {
+      "url": "https://pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html",
+      "platform": "PyTorch",
+      "topic": "Neural Networks",
+      "response_time": 20.874361991882324,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Neural Network Architecture Design",
+      "confidence": 0.76,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Neural Network Architecture Design",
+          "confidence": 0.76
+        },
+        {
+          "learning_path": "Convolutional Neural Networks for Vision",
+          "confidence": 0.69
+        },
+        {
+          "learning_path": "Deep Learning Optimization Techniques",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "url": "https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html",
+      "platform": "PyTorch",
+      "topic": "Image Classification/CNN",
+      "response_time": 14.777284622192383,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Python Programming for Machine Learning",
+      "confidence": 0.68,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Python Programming for Machine Learning",
+          "confidence": 0.68
+        },
+        {
+          "learning_path": "Transfer Learning and Domain Adaptation",
+          "confidence": 0.59
+        },
+        {
+          "learning_path": "Few-Shot and Zero-Shot Learning",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "url": "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html",
+      "platform": "PyTorch",
+      "topic": "Building Models",
+      "response_time": 16.169490337371826,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Neural Network Architecture Design",
+      "confidence": 0.77,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Neural Network Architecture Design",
+          "confidence": 0.77
+        },
+        {
+          "learning_path": "Convolutional Neural Networks for Vision",
+          "confidence": 0.69
+        },
+        {
+          "learning_path": "Linear Algebra for Neural Networks",
+          "confidence": 0.58
+        }
+      ]
+    },
+    {
+      "url": "https://pytorch.org/tutorials/beginner/pytorch_with_examples.html",
+      "platform": "PyTorch",
+      "topic": "PyTorch Examples",
+      "response_time": 13.995979070663452,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Deep Learning Optimization Techniques",
+      "confidence": 0.71,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Deep Learning Optimization Techniques",
+          "confidence": 0.71
+        },
+        {
+          "learning_path": "Python Programming for Machine Learning",
+          "confidence": 0.69
+        },
+        {
+          "learning_path": "Hardware Acceleration for ML",
+          "confidence": 0.56
+        }
+      ]
+    },
+    {
+      "url": "https://www.tensorflow.org/tutorials/keras/text_classification",
+      "platform": "TensorFlow",
+      "topic": "Text Classification",
+      "response_time": 14.91355037689209,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Text Classification and Categorization",
+      "confidence": 0.76,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Text Classification and Categorization",
+          "confidence": 0.76
+        },
+        {
+          "learning_path": "Sentiment Analysis and Opinion Mining",
+          "confidence": 0.7
+        },
+        {
+          "learning_path": "Python Programming for Machine Learning",
+          "confidence": 0.58
+        }
+      ]
+    },
+    {
+      "url": "https://www.tensorflow.org/tutorials/keras/classification",
+      "platform": "TensorFlow",
+      "topic": "Basic Classification",
+      "response_time": 0.80780029296875,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Image Classification and Recognition",
+      "confidence": 0.75,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Image Classification and Recognition",
+          "confidence": 0.75
+        },
+        {
+          "learning_path": "Convolutional Neural Networks for Vision",
+          "confidence": 0.72
+        },
+        {
+          "learning_path": "Computer Vision Fundamentals",
+          "confidence": 0.68
+        }
+      ]
+    },
+    {
+      "url": "https://www.tensorflow.org/tutorials/images/cnn",
+      "platform": "TensorFlow",
+      "topic": "Convolutional Neural Networks",
+      "response_time": 11.522945165634155,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Convolutional Neural Networks for Vision",
+      "confidence": 0.8,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Convolutional Neural Networks for Vision",
+          "confidence": 0.8
+        },
+        {
+          "learning_path": "Image Classification and Recognition",
+          "confidence": 0.71
+        },
+        {
+          "learning_path": "Computer Vision Fundamentals",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "url": "https://www.tensorflow.org/tutorials/text/word_embeddings",
+      "platform": "TensorFlow",
+      "topic": "Word Embeddings",
+      "response_time": 11.857049465179443,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Text Classification and Categorization",
+      "confidence": 0.7,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Text Classification and Categorization",
+          "confidence": 0.7
+        },
+        {
+          "learning_path": "Large Language Model Fundamentals",
+          "confidence": 0.65
+        },
+        {
+          "learning_path": "Machine Translation and Multilingual NLP",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "url": "https://www.tensorflow.org/tutorials/keras/regression",
+      "platform": "TensorFlow",
+      "topic": "Regression",
+      "response_time": 14.666527509689331,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Linear Models and Regression",
+      "confidence": 0.74,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Linear Models and Regression",
+          "confidence": 0.74
+        },
+        {
+          "learning_path": "Statistical Methods for Machine Learning",
+          "confidence": 0.61
+        },
+        {
+          "learning_path": "Demand Forecasting Methods",
+          "confidence": 0.56
+        }
+      ]
+    },
+    {
+      "url": "https://huggingface.co/learn/nlp-course/chapter1/1",
+      "platform": "Hugging Face",
+      "topic": "NLP Course Introduction",
+      "response_time": 14.433276891708374,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Large Language Model Fundamentals",
+      "confidence": 0.76,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Large Language Model Fundamentals",
+          "confidence": 0.76
+        },
+        {
+          "learning_path": "Attention Mechanisms and Transformers",
+          "confidence": 0.7
+        },
+        {
+          "learning_path": "Natural Language Understanding",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "url": "https://huggingface.co/learn/nlp-course/chapter2/1",
+      "platform": "Hugging Face",
+      "topic": "Using Transformers",
+      "response_time": 12.487608671188354,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Attention Mechanisms and Transformers",
+      "confidence": 0.71,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Attention Mechanisms and Transformers",
+          "confidence": 0.71
+        },
+        {
+          "learning_path": "Large Language Model Fundamentals",
+          "confidence": 0.7
+        },
+        {
+          "learning_path": "Text Summarization Techniques",
+          "confidence": 0.59
+        }
+      ]
+    },
+    {
+      "url": "https://huggingface.co/learn/nlp-course/chapter3/1",
+      "platform": "Hugging Face",
+      "topic": "Fine-tuning Models",
+      "response_time": 14.42317247390747,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Fine-Tuning Language Models",
+      "confidence": 0.8,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Fine-Tuning Language Models",
+          "confidence": 0.8
+        },
+        {
+          "learning_path": "Large Language Model Fundamentals",
+          "confidence": 0.64
+        },
+        {
+          "learning_path": "Code Generation with Language Models",
+          "confidence": 0.58
+        }
+      ]
+    },
+    {
+      "url": "https://huggingface.co/learn/nlp-course/chapter7/1",
+      "platform": "Hugging Face",
+      "topic": "Main NLP Tasks",
+      "response_time": 15.558877944946289,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Large Language Model Fundamentals",
+      "confidence": 0.7,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Large Language Model Fundamentals",
+          "confidence": 0.7
+        },
+        {
+          "learning_path": "Natural Language Understanding",
+          "confidence": 0.68
+        },
+        {
+          "learning_path": "Fine-Tuning Language Models",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "url": "https://scikit-learn.org/stable/modules/tree.html",
+      "platform": "Scikit-learn",
+      "topic": "Decision Trees",
+      "response_time": 0.6646847724914551,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Tree-Based Methods and Ensembles",
+      "confidence": 0.75,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Tree-Based Methods and Ensembles",
+          "confidence": 0.75
+        },
+        {
+          "learning_path": "Supervised Learning Foundations",
+          "confidence": 0.71
+        },
+        {
+          "learning_path": "Model Interpretability and Explainability",
+          "confidence": 0.61
+        }
+      ]
+    },
+    {
+      "url": "https://scikit-learn.org/stable/supervised_learning.html",
+      "platform": "Scikit-learn",
+      "topic": "Supervised Learning",
+      "response_time": 20.362496376037598,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Supervised Learning Foundations",
+      "confidence": 0.78,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Supervised Learning Foundations",
+          "confidence": 0.78
+        },
+        {
+          "learning_path": "Linear Models and Regression",
+          "confidence": 0.72
+        },
+        {
+          "learning_path": "Support Vector Machines and Kernel Methods",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "url": "https://scikit-learn.org/stable/modules/ensemble.html",
+      "platform": "Scikit-learn",
+      "topic": "Ensemble Methods",
+      "response_time": 15.661106824874878,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Tree-Based Methods and Ensembles",
+      "confidence": 0.77,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Tree-Based Methods and Ensembles",
+          "confidence": 0.77
+        },
+        {
+          "learning_path": "Support Vector Machines and Kernel Methods",
+          "confidence": 0.35
+        },
+        {
+          "learning_path": "Clustering Algorithms and Applications",
+          "confidence": 0.3
+        }
+      ]
+    },
+    {
+      "url": "https://scikit-learn.org/stable/modules/clustering.html",
+      "platform": "Scikit-learn",
+      "topic": "Clustering",
+      "response_time": 15.213285684585571,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Clustering Algorithms and Applications",
+      "confidence": 0.8,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Clustering Algorithms and Applications",
+          "confidence": 0.8
+        },
+        {
+          "learning_path": "Unsupervised Learning Methods",
+          "confidence": 0.74
+        },
+        {
+          "learning_path": "Python Programming for Machine Learning",
+          "confidence": 0.57
+        }
+      ]
+    },
+    {
+      "url": "https://www.kaggle.com/learn/intro-to-machine-learning",
+      "platform": "Kaggle",
+      "topic": "Intro to ML",
+      "response_time": 10.10050630569458,
+      "error": null,
+      "status": "SKIPPED",
+      "extraction_confidence": 0.1
+    },
+    {
+      "url": "https://www.kaggle.com/learn/intro-to-deep-learning",
+      "platform": "Kaggle",
+      "topic": "Intro to Deep Learning",
+      "response_time": 7.306646108627319,
+      "error": null,
+      "status": "SKIPPED",
+      "extraction_confidence": 0.1
+    },
+    {
+      "url": "https://www.kaggle.com/learn/python",
+      "platform": "Kaggle",
+      "topic": "Python",
+      "response_time": 8.621220350265503,
+      "error": null,
+      "status": "SKIPPED",
+      "extraction_confidence": 0.1
+    },
+    {
+      "url": "https://www.kaggle.com/learn/pandas",
+      "platform": "Kaggle",
+      "topic": "Pandas",
+      "response_time": 9.19391417503357,
+      "error": null,
+      "status": "SKIPPED",
+      "extraction_confidence": 0.1
+    },
+    {
+      "url": "https://www.kaggle.com/learn/intro-to-sql",
+      "platform": "Kaggle",
+      "topic": "SQL",
+      "response_time": 8.166175127029419,
+      "error": null,
+      "status": "SKIPPED",
+      "extraction_confidence": 0.1
+    },
+    {
+      "url": "https://developers.google.com/machine-learning/crash-course",
+      "platform": "Google",
+      "topic": "ML Crash Course",
+      "response_time": 18.263379335403442,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Python Programming for Machine Learning",
+      "confidence": 0.72,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Python Programming for Machine Learning",
+          "confidence": 0.72
+        },
+        {
+          "learning_path": "Statistical Methods for Machine Learning",
+          "confidence": 0.66
+        },
+        {
+          "learning_path": "Churn Prediction and Retention",
+          "confidence": 0.59
+        }
+      ]
+    },
+    {
+      "url": "https://developers.google.com/machine-learning/crash-course/ml-intro",
+      "platform": "Google",
+      "topic": "ML Introduction",
+      "response_time": 11.547317028045654,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Linear Models and Regression",
+      "confidence": 0.81,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Linear Models and Regression",
+          "confidence": 0.81
+        },
+        {
+          "learning_path": "Statistical Methods for Machine Learning",
+          "confidence": 0.75
+        },
+        {
+          "learning_path": "Calculus and Optimization for ML",
+          "confidence": 0.69
+        }
+      ]
+    },
+    {
+      "url": "https://cloud.google.com/learn/training/machinelearning-ai",
+      "platform": "Google Cloud",
+      "topic": "ML & AI Training",
+      "response_time": 13.098150730133057,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Serverless Machine Learning",
+      "confidence": 0.72,
+      "match_count": 3,
+      "extraction_confidence": 0.85,
+      "all_matches": [
+        {
+          "learning_path": "Serverless Machine Learning",
+          "confidence": 0.72
+        },
+        {
+          "learning_path": "Microservices Architecture for AI",
+          "confidence": 0.68
+        },
+        {
+          "learning_path": "Distributed Computing for ML",
+          "confidence": 0.63
+        }
+      ]
+    },
+    {
+      "url": "https://www.coursera.org/learn/machine-learning",
+      "platform": "Coursera",
+      "topic": "Andrew Ng ML Course",
+      "response_time": 0.7257707118988037,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Supervised Learning Foundations",
+      "confidence": 0.79,
+      "match_count": 3,
+      "extraction_confidence": 0.98,
+      "all_matches": [
+        {
+          "learning_path": "Supervised Learning Foundations",
+          "confidence": 0.79
+        },
+        {
+          "learning_path": "Linear Models and Regression",
+          "confidence": 0.75
+        },
+        {
+          "learning_path": "Python Programming for Machine Learning",
+          "confidence": 0.69
+        }
+      ]
+    },
+    {
+      "url": "https://www.coursera.org/specializations/deep-learning",
+      "platform": "Coursera",
+      "topic": "Deep Learning Specialization",
+      "response_time": 13.820103406906128,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Deep Learning Optimization Techniques",
+      "confidence": 0.74,
+      "match_count": 3,
+      "extraction_confidence": 0.98,
+      "all_matches": [
+        {
+          "learning_path": "Deep Learning Optimization Techniques",
+          "confidence": 0.74
+        },
+        {
+          "learning_path": "Regularization and Generalization in Deep Learning",
+          "confidence": 0.73
+        },
+        {
+          "learning_path": "Deep Reinforcement Learning",
+          "confidence": 0.69
+        }
+      ]
+    },
+    {
+      "url": "https://www.coursera.org/learn/neural-networks-deep-learning",
+      "platform": "Coursera",
+      "topic": "Neural Networks and Deep Learning",
+      "response_time": 0.692462682723999,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Neural Network Architecture Design",
+      "confidence": 0.74,
+      "match_count": 3,
+      "extraction_confidence": 0.98,
+      "all_matches": [
+        {
+          "learning_path": "Neural Network Architecture Design",
+          "confidence": 0.74
+        },
+        {
+          "learning_path": "Deep Learning Optimization Techniques",
+          "confidence": 0.72
+        },
+        {
+          "learning_path": "Linear Algebra for Neural Networks",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "url": "https://www.coursera.org/learn/convolutional-neural-networks",
+      "platform": "Coursera",
+      "topic": "Convolutional Neural Networks",
+      "response_time": 13.111937284469604,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Convolutional Neural Networks for Vision",
+      "confidence": 0.82,
+      "match_count": 3,
+      "extraction_confidence": 0.98,
+      "all_matches": [
+        {
+          "learning_path": "Convolutional Neural Networks for Vision",
+          "confidence": 0.82
+        },
+        {
+          "learning_path": "Image Classification and Recognition",
+          "confidence": 0.75
+        },
+        {
+          "learning_path": "Object Detection and Localization",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "url": "https://www.coursera.org/learn/nlp-sequence-models",
+      "platform": "Coursera",
+      "topic": "Sequence Models",
+      "response_time": 15.150021314620972,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Recurrent Networks for Sequential Data",
+      "confidence": 0.77,
+      "match_count": 3,
+      "extraction_confidence": 0.98,
+      "all_matches": [
+        {
+          "learning_path": "Recurrent Networks for Sequential Data",
+          "confidence": 0.77
+        },
+        {
+          "learning_path": "Speech Recognition and Processing",
+          "confidence": 0.66
+        },
+        {
+          "learning_path": "Text Classification and Categorization",
+          "confidence": 0.61
+        }
+      ]
+    },
+    {
+      "url": "https://www.coursera.org/specializations/natural-language-processing",
+      "platform": "Coursera",
+      "topic": "NLP Specialization",
+      "response_time": 16.149713277816772,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Natural Language Understanding",
+      "confidence": 0.77,
+      "match_count": 3,
+      "extraction_confidence": 0.98,
+      "all_matches": [
+        {
+          "learning_path": "Natural Language Understanding",
+          "confidence": 0.77
+        },
+        {
+          "learning_path": "Machine Translation and Multilingual NLP",
+          "confidence": 0.72
+        },
+        {
+          "learning_path": "Attention Mechanisms and Transformers",
+          "confidence": 0.68
+        }
+      ]
+    },
+    {
+      "url": "https://www.coursera.org/learn/machine-learning-projects",
+      "platform": "Coursera",
+      "topic": "Structuring ML Projects",
+      "response_time": 15.142954587936401,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Model Deployment Strategies",
+      "confidence": 0.72,
+      "match_count": 3,
+      "extraction_confidence": 0.98,
+      "all_matches": [
+        {
+          "learning_path": "Model Deployment Strategies",
+          "confidence": 0.72
+        },
+        {
+          "learning_path": "Multi-Task and Meta-Learning",
+          "confidence": 0.64
+        },
+        {
+          "learning_path": "Continuous Integration for ML",
+          "confidence": 0.61
+        }
+      ]
+    },
+    {
+      "url": "https://www.coursera.org/learn/ai-for-everyone",
+      "platform": "Coursera",
+      "topic": "AI for Everyone",
+      "response_time": 14.68371844291687,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Ethical AI Development",
+      "confidence": 0.7,
+      "match_count": 3,
+      "extraction_confidence": 0.98,
+      "all_matches": [
+        {
+          "learning_path": "Ethical AI Development",
+          "confidence": 0.7
+        },
+        {
+          "learning_path": "Regulatory Compliance for AI",
+          "confidence": 0.59
+        },
+        {
+          "learning_path": "AI Safety and Alignment",
+          "confidence": 0.58
+        }
+      ]
+    },
+    {
+      "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/",
+      "platform": "MIT OCW",
+      "topic": "Artificial Intelligence",
+      "response_time": 11.021002292633057,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Mathematical Foundations for AI",
+      "confidence": 0.76,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Mathematical Foundations for AI",
+          "confidence": 0.76
+        },
+        {
+          "learning_path": "Data Structures and Algorithms for AI",
+          "confidence": 0.71
+        },
+        {
+          "learning_path": "Neural Network Architecture Design",
+          "confidence": 0.66
+        }
+      ]
+    },
+    {
+      "url": "https://ocw.mit.edu/courses/6-867-machine-learning-fall-2006/",
+      "platform": "MIT OCW",
+      "topic": "Machine Learning",
+      "response_time": 14.649145603179932,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Statistical Methods for Machine Learning",
+      "confidence": 0.76,
+      "match_count": 3,
+      "extraction_confidence": 0.98,
+      "all_matches": [
+        {
+          "learning_path": "Statistical Methods for Machine Learning",
+          "confidence": 0.76
+        },
+        {
+          "learning_path": "Linear Models and Regression",
+          "confidence": 0.74
+        },
+        {
+          "learning_path": "Support Vector Machines and Kernel Methods",
+          "confidence": 0.68
+        }
+      ]
+    },
+    {
+      "url": "https://ocw.mit.edu/courses/res-6-013-ai-101-fall-2021/",
+      "platform": "MIT OCW",
+      "topic": "AI 101",
+      "response_time": 14.271098375320435,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Entertainment and Media AI",
+      "confidence": 0.67,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Entertainment and Media AI",
+          "confidence": 0.67
+        },
+        {
+          "learning_path": "Generative Adversarial Networks",
+          "confidence": 0.6
+        },
+        {
+          "learning_path": "Scientific Research Applications",
+          "confidence": 0.58
+        }
+      ]
+    },
+    {
+      "url": "https://ocw.mit.edu/courses/res-ll-005-mathematics-of-big-data-and-machine-learning-january-iap-2020/",
+      "platform": "MIT OCW",
+      "topic": "Math of Big Data & ML",
+      "response_time": 12.756549596786499,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Mathematical Foundations for AI",
+      "confidence": 0.78,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Mathematical Foundations for AI",
+          "confidence": 0.78
+        },
+        {
+          "learning_path": "Data Structures and Algorithms for AI",
+          "confidence": 0.69
+        },
+        {
+          "learning_path": "Graph Databases for ML",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "url": "https://online.stanford.edu/courses/cs229-machine-learning",
+      "platform": "Stanford",
+      "topic": "CS229 Machine Learning",
+      "response_time": 13.146889448165894,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Statistical Methods for Machine Learning",
+      "confidence": 0.78,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Statistical Methods for Machine Learning",
+          "confidence": 0.78
+        },
+        {
+          "learning_path": "Linear Models and Regression",
+          "confidence": 0.66
+        },
+        {
+          "learning_path": "Bayesian Methods in Machine Learning",
+          "confidence": 0.64
+        }
+      ]
+    },
+    {
+      "url": "https://cs230.stanford.edu/",
+      "platform": "Stanford",
+      "topic": "CS230 Deep Learning",
+      "response_time": 13.69512391090393,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Deep Learning Optimization Techniques",
+      "confidence": 0.77,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Deep Learning Optimization Techniques",
+          "confidence": 0.77
+        },
+        {
+          "learning_path": "Regularization and Generalization in Deep Learning",
+          "confidence": 0.74
+        },
+        {
+          "learning_path": "Linear Algebra for Neural Networks",
+          "confidence": 0.64
+        }
+      ]
+    },
+    {
+      "url": "https://online.stanford.edu/courses/soe-ymls-machine-learning-specialization",
+      "platform": "Stanford",
+      "topic": "ML Specialization",
+      "response_time": 14.077661991119385,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Statistical Methods for Machine Learning",
+      "confidence": 0.72,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Statistical Methods for Machine Learning",
+          "confidence": 0.72
+        },
+        {
+          "learning_path": "Python Programming for Machine Learning",
+          "confidence": 0.68
+        },
+        {
+          "learning_path": "Churn Prediction and Retention",
+          "confidence": 0.59
+        }
+      ]
+    },
+    {
+      "url": "https://ai.stanford.edu/courses/",
+      "platform": "Stanford",
+      "topic": "Stanford AI Lab Courses",
+      "response_time": 12.0630042552948,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Mathematical Foundations for AI",
+      "confidence": 0.74,
+      "match_count": 3,
+      "extraction_confidence": 0.75,
+      "all_matches": [
+        {
+          "learning_path": "Mathematical Foundations for AI",
+          "confidence": 0.74
+        },
+        {
+          "learning_path": "Data Structures and Algorithms for AI",
+          "confidence": 0.69
+        },
+        {
+          "learning_path": "Scientific Research Applications",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "url": "https://course.fast.ai/",
+      "platform": "Fast.ai",
+      "topic": "Practical Deep Learning",
+      "response_time": 10.610356092453003,
+      "error": null,
+      "status": "SKIPPED",
+      "extraction_confidence": 0.1
+    },
+    {
+      "url": "https://course.fast.ai/Lessons/lesson1.html",
+      "platform": "Fast.ai",
+      "topic": "Lesson 1: Getting Started",
+      "response_time": 13.807955980300903,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Transfer Learning and Domain Adaptation",
+      "confidence": 0.73,
+      "match_count": 3,
+      "extraction_confidence": 0.75,
+      "all_matches": [
+        {
+          "learning_path": "Transfer Learning and Domain Adaptation",
+          "confidence": 0.73
+        },
+        {
+          "learning_path": "Deep Learning Optimization Techniques",
+          "confidence": 0.64
+        },
+        {
+          "learning_path": "Regularization and Generalization in Deep Learning",
+          "confidence": 0.61
+        }
+      ]
+    },
+    {
+      "url": "https://course.fast.ai/Lessons/part2.html",
+      "platform": "Fast.ai",
+      "topic": "Part 2: Advanced Topics",
+      "response_time": 8.092186450958252,
+      "error": null,
+      "status": "SKIPPED",
+      "extraction_confidence": 0.1
+    },
+    {
+      "url": "https://www.udacity.com/course/deep-learning-topics-with-computer-vision-and-nlp--cd0387",
+      "platform": "Udacity",
+      "topic": "DL with CV & NLP",
+      "response_time": 0.7831203937530518,
+      "error": "HTTP 500: {\"error\": \"WorkflowExecutionError\", \"message\": \"Workflow execution failed: {'errorMessage': '403 Client Error: Forbidden for url: https://www.udacity.",
+      "status": "FAILED"
+    },
+    {
+      "url": "https://www.udacity.com/course/aws-machine-learning-engineer-nanodegree--nd189",
+      "platform": "Udacity",
+      "topic": "AWS ML Engineer",
+      "response_time": 0.7834513187408447,
+      "error": "HTTP 500: {\"error\": \"WorkflowExecutionError\", \"message\": \"Workflow execution failed: {'errorMessage': '403 Client Error: Forbidden for url: https://www.udacity.",
+      "status": "FAILED"
+    },
+    {
+      "url": "https://www.udacity.com/school/artificial-intelligence",
+      "platform": "Udacity",
+      "topic": "AI School",
+      "response_time": 0.7488806247711182,
+      "error": "HTTP 500: {\"error\": \"WorkflowExecutionError\", \"message\": \"Workflow execution failed: {'errorMessage': '403 Client Error: Forbidden for url: https://www.udacity.",
+      "status": "FAILED"
+    },
+    {
+      "url": "https://www.datacamp.com/courses/introduction-to-deep-learning-with-pytorch",
+      "platform": "DataCamp",
+      "topic": "Intro to DL with PyTorch",
+      "response_time": 11.793184041976929,
+      "error": null,
+      "status": "SUCCESS",
+      "top_match": "Python Programming for Machine Learning",
+      "confidence": 0.75,
+      "match_count": 3,
+      "extraction_confidence": 0.95,
+      "all_matches": [
+        {
+          "learning_path": "Python Programming for Machine Learning",
+          "confidence": 0.75
+        },
+        {
+          "learning_path": "Deep Learning Optimization Techniques",
+          "confidence": 0.72
+        },
+        {
+          "learning_path": "Regularization and Generalization in Deep Learning",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "url": "https://www.fast.ai/posts/2022-07-21-dl-coders-22.html",
+      "platform": "Fast.ai Blog",
+      "topic": "Deep Learning for Coders 2022",
+      "response_time": 0.7569305896759033,
+      "error": null,
+      "status": "SKIPPED",
+      "extraction_confidence": 0.1
+    }
+  ],
+  "errors": [
+    "Udacity - DL with CV & NLP: HTTP 500: {\"error\": \"WorkflowExecutionError\", \"message\": \"Workflow execution failed: {'errorMessage': '403 Client Error: Forbidden for url: https://www.udacity.",
+    "Udacity - AWS ML Engineer: HTTP 500: {\"error\": \"WorkflowExecutionError\", \"message\": \"Workflow execution failed: {'errorMessage': '403 Client Error: Forbidden for url: https://www.udacity.",
+    "Udacity - AI School: HTTP 500: {\"error\": \"WorkflowExecutionError\", \"message\": \"Workflow execution failed: {'errorMessage': '403 Client Error: Forbidden for url: https://www.udacity."
+  ]
+}

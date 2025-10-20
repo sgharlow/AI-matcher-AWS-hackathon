@@ -1,0 +1,1 @@
+{"statusCode": 200, "body": "{\"status\": \"success\", \"message\": \"Database schema initialized successfully\", \"tables_created\": [\"api_metrics\", \"content_cache\", \"learning_paths\", \"match_feedback\"], \"extensions_created\": [\"pg_trgm\", \"uuid-ossp\", \"vector\"], \"functions_created\": [\"hybrid_match_learning_paths\", \"update_updated_at_column\"]}"}

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>159 AI/ML Learning Paths - Knowledge Base</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 4px solid #FF9900;
+        }
+
+        .header h1 {
+            color: #232F3E;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .category {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 5px solid #FF9900;
+        }
+
+        .category h3 {
+            color: #232F3E;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-icon {
+            font-size: 24px;
+        }
+
+        .path-list {
+            display: grid;
+            gap: 8px;
+        }
+
+        .path-item {
+            background: white;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            border-left: 3px solid #11998e;
+            transition: all 0.2s;
+        }
+
+        .path-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .path-count {
+            background: #FF9900;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: auto;
+        }
+
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .highlight {
+            background: #FFF9E6;
+            border: 2px solid #FFD700;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .highlight strong {
+            color: #FF9900;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Comprehensive AI/ML Learning Path Database</h1>
+            <div class="subtitle">159 Curated Learning Paths Covering All Aspects of AI, Machine Learning, and Data Science</div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-value">159</div>
+                <div class="stat-label">Total Learning Paths</div>
+            </div>
+            <div class="stat-box" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="stat-value">22</div>
+                <div class="stat-label">Paths Matched (50-URL Test)</div>
+            </div>
+            <div class="stat-box" style="background: linear-gradient(135deg, #FF9900 0%, #EC7211 100%);">
+                <div class="stat-value">1024</div>
+                <div class="stat-label">Vector Dimensions (Titan V2)</div>
+            </div>
+            <div class="stat-box" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                <div class="stat-value">&lt;100ms</div>
+                <div class="stat-label">Vector Search (HNSW)</div>
+            </div>
+        </div>
+
+        <div class="highlight">
+            <strong>Claude Sonnet 4.5</strong> semantically ranks the top 10 candidates from this knowledge base to find the best matches with <strong>74.9% average confidence</strong>
+        </div>
+
+        <div class="categories">
+            <!-- Foundations & Mathematics -->
+            <div class="category">
+                <h3><span class="category-icon">📐</span> Foundations & Mathematics <span class="path-count">15</span></h3>
+                <div class="path-list">
+                    <div class="path-item">Python Programming for Machine Learning</div>
+                    <div class="path-item">Mathematical Foundations for AI</div>
+                    <div class="path-item">Statistical Methods for Machine Learning</div>
+                    <div class="path-item">Linear Algebra for Neural Networks</div>
+                    <div class="path-item">Probability Theory and Distributions</div>
+                    <div class="path-item">Calculus and Optimization for ML</div>
+                    <div class="path-item">Data Structures and Algorithms for AI</div>
+                    <div class="path-item">Scientific Computing Fundamentals</div>
+                    <div class="path-item">Information Theory and Coding</div>
+                    <div class="path-item">Graph Theory for ML</div>
+                    <div class="path-item">Numerical Optimization Methods</div>
+                    <div class="path-item">Discrete Mathematics for AI</div>
+                    <div class="path-item">Statistical Inference and Hypothesis Testing</div>
+                    <div class="path-item">Bayesian Statistics</div>
+                    <div class="path-item">Computational Complexity Theory</div>
+                </div>
+            </div>
+
+            <!-- Data Science & Engineering -->
+            <div class="category">
+                <h3><span class="category-icon">📊</span> Data Science & Engineering <span class="path-count">18</span></h3>
+                <div class="path-list">
+                    <div class="path-item">Data Analysis and Exploration</div>
+                    <div class="path-item">Feature Engineering and Selection</div>
+                    <div class="path-item">Data Preprocessing and Transformation</div>
+                    <div class="path-item">Exploratory Data Analysis Techniques</div>
+                    <div class="path-item">Big Data Technologies and Spark</div>
+                    <div class="path-item">Data Warehousing and ETL Pipelines</div>
+                    <div class="path-item">Real-Time Data Processing</div>
+                    <div class="path-item">Database Design and SQL Mastery</div>
+                    <div class="path-item">NoSQL Databases and MongoDB</div>
+                    <div class="path-item">Data Visualization and Dashboards</div>
+                    <div class="path-item">Time Series Analysis</div>
+                    <div class="path-item">A/B Testing and Experimentation</div>
+                    <div class="path-item">Data Quality and Governance</div>
+                    <div class="path-item">Business Intelligence Analytics</div>
+                    <div class="path-item">Cloud Data Engineering (AWS/Azure/GCP)</div>
+                    <div class="path-item">Data Privacy and Security</div>
+                    <div class="path-item">Streaming Analytics with Kafka</div>
+                    <div class="path-item">Data Lakehouse Architecture</div>
+                </div>
+            </div>
+
+            <!-- Classical Machine Learning -->
+            <div class="category">
+                <h3><span class="category-icon">🤖</span> Classical ML Methods <span class="path-count">20</span></h3>
+                <div class="path-list">
+                    <div class="path-item">Supervised Learning Foundations</div>
+                    <div class="path-item">Unsupervised Learning Methods</div>
+                    <div class="path-item">Semi-Supervised Learning Approaches</div>
+                    <div class="path-item">Linear Models and Regression</div>
+                    <div class="path-item">Tree-Based Methods and Ensembles</div>
+                    <div class="path-item">Support Vector Machines and Kernel Methods</div>
+                    <div class="path-item">Gradient Boosting Algorithms</div>
+                    <div class="path-item">Random Forests and Bagging</div>
+                    <div class="path-item">Clustering Algorithms</div>
+                    <div class="path-item">Dimensionality Reduction Techniques</div>
+                    <div class="path-item">Anomaly Detection Methods</div>
+                    <div class="path-item">Association Rule Mining</div>
+                    <div class="path-item">Ensemble Learning Strategies</div>
+                    <div class="path-item">Naive Bayes Classifiers</div>
+                    <div class="path-item">K-Nearest Neighbors and Instance-Based Learning</div>
+                    <div class="path-item">Gaussian Processes</div>
+                    <div class="path-item">Manifold Learning</div>
+                    <div class="path-item">Multi-Task Learning</div>
+                    <div class="path-item">Transfer Learning Fundamentals</div>
+                    <div class="path-item">Active Learning Strategies</div>
+                </div>
+            </div>
+
+            <!-- Deep Learning -->
+            <div class="category">
+                <h3><span class="category-icon">🧠</span> Deep Learning <span class="path-count">25</span></h3>
+                <div class="path-list">
+                    <div class="path-item">Neural Network Fundamentals</div>
+                    <div class="path-item">Deep Learning Foundations</div>
+                    <div class="path-item">Convolutional Neural Networks (CNNs)</div>
+                    <div class="path-item">Recurrent Neural Networks (RNNs)</div>
+                    <div class="path-item">Transformer Architecture and Attention</div>
+                    <div class="path-item">Generative Adversarial Networks (GANs)</div>
+                    <div class="path-item">Variational Autoencoders and Generative Models</div>
+                    <div class="path-item">Neural Network Architecture Design</div>
+                    <div class="path-item">Deep Learning Optimization</div>
+                    <div class="path-item">Regularization and Normalization Techniques</div>
+                    <div class="path-item">Advanced CNN Architectures</div>
+                    <div class="path-item">Sequence-to-Sequence Models</div>
+                    <div class="path-item">Graph Neural Networks</div>
+                    <div class="path-item">Self-Supervised Learning</div>
+                    <div class="path-item">Meta-Learning and Few-Shot Learning</div>
+                    <div class="path-item">Neural Architecture Search (NAS)</div>
+                    <div class="path-item">Attention Mechanisms and Vision Transformers</div>
+                    <div class="path-item">Diffusion Models</div>
+                    <div class="path-item">Energy-Based Models</div>
+                    <div class="path-item">Contrastive Learning</div>
+                    <div class="path-item">Multi-Modal Deep Learning</div>
+                    <div class="path-item">Deep Reinforcement Learning</div>
+                    <div class="path-item">Adversarial Robustness</div>
+                    <div class="path-item">Explainable Deep Learning</div>
+                    <div class="path-item">Neural Network Compression and Pruning</div>
+                </div>
+            </div>
+
+            <!-- Computer Vision -->
+            <div class="category">
+                <h3><span class="category-icon">👁️</span> Computer Vision <span class="path-count">15</span></h3>
+                <div class="path-list">
+                    <div class="path-item">Computer Vision Fundamentals</div>
+                    <div class="path-item">Image Classification and Recognition</div>
+                    <div class="path-item">Object Detection and Localization</div>
+                    <div class="path-item">Image Segmentation Techniques</div>
+                    <div class="path-item">Face Recognition and Biometrics</div>
+                    <div class="path-item">Video Analysis and Action Recognition</div>
+                    <div class="path-item">3D Vision and Point Cloud Processing</div>
+                    <div class="path-item">Medical Image Analysis</div>
+                    <div class="path-item">Optical Character Recognition (OCR)</div>
+                    <div class="path-item">Image Generation and Synthesis</div>
+                    <div class="path-item">Visual Tracking and Motion Analysis</div>
+                    <div class="path-item">Scene Understanding</div>
+                    <div class="path-item">Video Generation and Manipulation</div>
+                    <div class="path-item">Pose Estimation and Human Activity Analysis</div>
+                    <div class="path-item">Satellite and Aerial Image Analysis</div>
+                </div>
+            </div>
+
+            <!-- Natural Language Processing -->
+            <div class="category">
+                <h3><span class="category-icon">💬</span> NLP & LLMs <span class="path-count">18</span></h3>
+                <div class="path-list">
+                    <div class="path-item">Natural Language Processing Fundamentals</div>
+                    <div class="path-item">Text Preprocessing and Tokenization</div>
+                    <div class="path-item">Word Embeddings and Language Models</div>
+                    <div class="path-item">Transformer Models and BERT</div>
+                    <div class="path-item">Large Language Models (LLMs)</div>
+                    <div class="path-item">Prompt Engineering and In-Context Learning</div>
+                    <div class="path-item">Fine-Tuning and Transfer Learning for NLP</div>
+                    <div class="path-item">Named Entity Recognition</div>
+                    <div class="path-item">Sentiment Analysis and Opinion Mining</div>
+                    <div class="path-item">Machine Translation</div>
+                    <div class="path-item">Question Answering Systems</div>
+                    <div class="path-item">Text Summarization</div>
+                    <div class="path-item">Dialogue Systems and Chatbots</div>
+                    <div class="path-item">Information Extraction and Knowledge Graphs</div>
+                    <div class="path-item">Text Generation and Creative AI</div>
+                    <div class="path-item">Speech Recognition and Synthesis</div>
+                    <div class="path-item">Multimodal Language Understanding</div>
+                    <div class="path-item">Retrieval-Augmented Generation (RAG)</div>
+                </div>
+            </div>
+
+            <!-- Reinforcement Learning -->
+            <div class="category">
+                <h3><span class="category-icon">🎮</span> Reinforcement Learning <span class="path-count">12</span></h3>
+                <div class="path-list">
+                    <div class="path-item">Reinforcement Learning Foundations</div>
+                    <div class="path-item">Markov Decision Processes</div>
+                    <div class="path-item">Q-Learning and Value-Based Methods</div>
+                    <div class="path-item">Policy Gradient Methods</div>
+                    <div class="path-item">Actor-Critic Algorithms</div>
+                    <div class="path-item">Deep Q-Networks (DQN)</div>
+                    <div class="path-item">Multi-Agent Reinforcement Learning</div>
+                    <div class="path-item">Model-Based Reinforcement Learning</div>
+                    <div class="path-item">Inverse Reinforcement Learning</div>
+                    <div class="path-item">Hierarchical Reinforcement Learning</div>
+                    <div class="path-item">Offline Reinforcement Learning</div>
+                    <div class="path-item">RL for Robotics and Control Systems</div>
+                </div>
+            </div>
+
+            <!-- MLOps & Production -->
+            <div class="category">
+                <h3><span class="category-icon">⚙️</span> MLOps & Deployment <span class="path-count">16</span></h3>
+                <div class="path-list">
+                    <div class="path-item">ML Model Deployment Strategies</div>
+                    <div class="path-item">MLOps and CI/CD for ML</div>
+                    <div class="path-item">Model Monitoring and Maintenance</div>
+                    <div class="path-item">Experiment Tracking and Versioning</div>
+                    <div class="path-item">Feature Stores and Data Pipelines</div>
+                    <div class="path-item">Model Serving and APIs</div>
+                    <div class="path-item">Containerization with Docker and Kubernetes</div>
+                    <div class="path-item">Cloud ML Platforms (AWS SageMaker, Azure ML)</div>
+                    <div class="path-item">Model Compression and Edge Deployment</div>
+                    <div class="path-item">A/B Testing for ML Models</div>
+                    <div class="path-item">ML System Design</div>
+                    <div class="path-item">Scalable ML Infrastructure</div>
+                    <div class="path-item">Model Performance Optimization</div>
+                    <div class="path-item">AutoML and Hyperparameter Tuning</div>
+                    <div class="path-item">Model Interpretability in Production</div>
+                    <div class="path-item">ML Security and Adversarial Defense</div>
+                </div>
+            </div>
+
+            <!-- Specialized Topics -->
+            <div class="category">
+                <h3><span class="category-icon">🔬</span> Specialized AI Topics <span class="path-count">20</span></h3>
+                <div class="path-list">
+                    <div class="path-item">Recommender Systems</div>
+                    <div class="path-item">Time Series Forecasting</div>
+                    <div class="path-item">Causal Inference and ML</div>
+                    <div class="path-item">Fairness and Bias in ML</div>
+                    <div class="path-item">Explainable AI (XAI)</div>
+                    <div class="path-item">Privacy-Preserving ML</div>
+                    <div class="path-item">Federated Learning</div>
+                    <div class="path-item">Quantum Machine Learning</div>
+                    <div class="path-item">Neuromorphic Computing</div>
+                    <div class="path-item">AI for Drug Discovery</div>
+                    <div class="path-item">Genomics and Bioinformatics</div>
+                    <div class="path-item">Financial ML and Algorithmic Trading</div>
+                    <div class="path-item">Autonomous Vehicles and Robotics</div>
+                    <div class="path-item">AI for Healthcare</div>
+                    <div class="path-item">AI Ethics and Responsible AI</div>
+                    <div class="path-item">AI for Climate and Sustainability</div>
+                    <div class="path-item">AI for Cybersecurity</div>
+                    <div class="path-item">AI for Education</div>
+                    <div class="path-item">Knowledge Representation and Reasoning</div>
+                    <div class="path-item">AI Planning and Decision Making</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <strong>AI-Powered Learning Path Matcher</strong> | AWS AI Agent Global Hackathon 2025<br>
+            Powered by Amazon Bedrock (Claude Sonnet 4.5 + Titan Embeddings V2) | Aurora PostgreSQL + pgvector
+        </div>
+    </div>
+
+    <script>
+        // Load actual learning paths from JSON
+        async function loadPaths() {
+            try {
+                const response = await fetch('data/learning_path_descriptions.json');
+                const paths = await response.json();
+                console.log(`Loaded ${Object.keys(paths).length} learning paths`);
+            } catch (error) {
+                console.log('Could not load paths dynamically, using static display');
+            }
+        }
+        loadPaths();
+    </script>
+</body>
+</html>

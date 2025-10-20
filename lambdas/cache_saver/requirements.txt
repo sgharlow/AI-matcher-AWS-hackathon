@@ -1,0 +1,2 @@
+asyncpg==0.29.0
+pydantic==2.10.3

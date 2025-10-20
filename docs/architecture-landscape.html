@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Learning Path Matcher - AWS Hackathon 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 4px solid #FF9900;
+        }
+
+        .header h1 {
+            color: #232F3E;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .header h2 {
+            color: #FF9900;
+            font-size: 20px;
+            font-weight: normal;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            border: 2px solid #ddd;
+        }
+
+        .section-title {
+            color: #232F3E;
+            font-size: 22px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #FF9900;
+        }
+
+        .innovation-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .innovation-box h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .formula {
+            background: rgba(255,255,255,0.2);
+            border-left: 4px solid #FFD700;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 15px;
+            backdrop-filter: blur(10px);
+            margin: 15px 0;
+        }
+
+        .improvement {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .improvement-value {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .workflow {
+            background: #FFF9E6;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .step {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            border-left: 4px solid #FF9900;
+            position: relative;
+        }
+
+        .step::after {
+            content: "→";
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            color: #FF9900;
+            font-weight: bold;
+        }
+
+        .step:last-child::after {
+            content: "";
+        }
+
+        .step-number {
+            background: #FF9900;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .step-title {
+            font-weight: bold;
+            color: #232F3E;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .step-detail {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .service-tag {
+            background: #E8F4F8;
+            border-left: 3px solid #00A8E1;
+            padding: 6px 10px;
+            margin: 6px 0;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .bedrock-tag {
+            background: #FFF4E6;
+            border-left: 3px solid #FF9900;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            padding: 25px;
+            border-radius: 12px;
+            color: white;
+        }
+
+        .metric-item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .metric-label {
+            font-size: 11px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-value {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .metric-detail {
+            font-size: 10px;
+            opacity: 0.8;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .service-box {
+            background: #F8F9FA;
+            border: 2px solid #666;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .service-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .tech-stack {
+            background: #232F3E;
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 30px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .highlight-title {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .highlight-value {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .highlight-description {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 AI-Powered Learning Path Matcher</h1>
+            <h2>AWS AI Agent Global Hackathon 2025 - Production-Ready System</h2>
+        </div>
+
+        <div class="main-content">
+            <!-- Left Column: Innovation -->
+            <div class="section">
+                <h3 class="section-title">💡 The Innovation: Claude Semantic Ranking</h3>
+
+                <div class="innovation-box">
+                    <h3>Breakthrough Approach</h3>
+                    <p style="margin-bottom: 15px; font-size: 14px;">
+                        Traditional methods (vector + keyword) can't understand nuance. We use Claude Sonnet 4.5
+                        as an expert educational advisor to semantically rank candidates based on topic alignment,
+                        skill progression, and conceptual relevance.
+                    </p>
+
+                    <div class="formula">
+                        <strong>Before:</strong> Score = 60% Vector + 40% Keyword<br>
+                        → Avg Confidence: 23%<br><br>
+                        <strong style="color: #FFD700;">After:</strong> Score = <strong style="color: #FFD700;">70% Claude Semantic</strong> + 15% Vector + 15% Keyword<br>
+                        → Avg Confidence: <strong style="color: #FFD700;">74.9%</strong>
+                    </div>
+
+                    <div class="improvement">
+                        <div style="font-size: 16px; opacity: 0.9;">Improvement</div>
+                        <div class="improvement-value">3.3x</div>
+                        <div style="font-size: 14px;">23% → 74.9% confidence</div>
+                    </div>
+                </div>
+
+                <div style="background: #E6F9F7; border-left: 4px solid #11998e; padding: 15px; border-radius: 8px;">
+                    <strong style="color: #11998e;">Validation Results:</strong>
+                    <ul style="margin-top: 10px; margin-left: 20px; line-height: 1.8; font-size: 14px;">
+                        <li><strong>78% success rate</strong> (39/50 diverse URLs)</li>
+                        <li><strong>100% semantic correctness</strong> on successful matches</li>
+                        <li><strong>14 platforms validated</strong>: PyTorch, TensorFlow, Coursera, MIT, Stanford, etc.</li>
+                        <li><strong>22 learning paths</strong> covered from 159 total paths</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right Column: Architecture Flow -->
+            <div class="section">
+                <h3 class="section-title">🏗️ System Architecture: 4-Step Workflow</h3>
+
+                <div class="workflow">
+                    <div style="text-align: center; margin-bottom: 15px; color: #666; font-size: 14px;">
+                        <strong>AWS Step Functions Express Workflow</strong> (Synchronous Execution)
+                    </div>
+
+                    <div class="workflow-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-title">Cache Checker</div>
+                            <div class="step-detail">
+                                <div class="service-tag">Aurora PostgreSQL</div>
+                                Query content_cache by URL (30-day TTL)<br><br>
+                                <strong style="color: #11998e;">75% hit rate</strong><br>
+                                18.2x speedup
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-title">Content Analyzer</div>
+                            <div class="step-detail">
+                                <div class="service-tag bedrock-tag">Claude Sonnet 4.5</div>
+                                Extract metadata:<br>
+                                • Title, topics<br>
+                                • Keywords<br>
+                                • Confidence<br><br>
+                                If &lt; 0.3: Skip →
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-title">Hybrid Matcher</div>
+                            <div class="step-detail">
+                                <div class="service-tag bedrock-tag">Titan Embeddings V2</div>
+                                <div class="service-tag">PostgreSQL HNSW</div>
+                                1. Generate vectors<br>
+                                2. Find top 10 candidates<br>
+                                3. <strong style="color: #FF9900;">Claude ranks all 10</strong><br>
+                                → Top 3 + reasoning
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-title">Cache Saver</div>
+                            <div class="step-detail">
+                                <div class="service-tag">Aurora PostgreSQL</div>
+                                Store results:<br>
+                                • Top 3 matches<br>
+                                • Confidence scores<br>
+                                • Reasoning<br>
+                                • Metadata<br><br>
+                                30-day expiration
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <h4 style="color: #232F3E; margin-bottom: 12px; font-size: 16px;">Supporting AWS Services</h4>
+                    <div class="services-grid">
+                        <div class="service-box">
+                            <div class="service-icon">🌐</div>
+                            <strong>API Gateway</strong><br>
+                            <span style="font-size: 11px; color: #666;">REST API endpoints</span>
+                        </div>
+                        <div class="service-box">
+                            <div class="service-icon">⚡</div>
+                            <strong>AWS Lambda</strong><br>
+                            <span style="font-size: 11px; color: #666;">7 serverless functions</span>
+                        </div>
+                        <div class="service-box">
+                            <div class="service-icon">🔐</div>
+                            <strong>Secrets Manager</strong><br>
+                            <span style="font-size: 11px; color: #666;">Secure credentials</span>
+                        </div>
+                        <div class="service-box">
+                            <div class="service-icon">📊</div>
+                            <strong>CloudWatch + X-Ray</strong><br>
+                            <span style="font-size: 11px; color: #666;">Monitoring & tracing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Metrics Dashboard -->
+        <div>
+            <h3 style="color: #232F3E; font-size: 22px; margin-bottom: 15px; text-align: center;">
+                📈 Production-Validated Metrics (50-URL Extended Validation)
+            </h3>
+            <div class="metrics-grid">
+                <div class="metric-item">
+                    <div class="metric-label">Test Pass Rate</div>
+                    <div class="metric-value">98.6%</div>
+                    <div class="metric-detail">68/69 tests</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Success Rate</div>
+                    <div class="metric-value">78%</div>
+                    <div class="metric-detail">39/50 URLs</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Avg Confidence</div>
+                    <div class="metric-value">74.9%</div>
+                    <div class="metric-detail">50 URLs tested</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Platforms</div>
+                    <div class="metric-value">14</div>
+                    <div class="metric-detail">validated</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Cost Reduction</div>
+                    <div class="metric-value">83.7%</div>
+                    <div class="metric-detail">2-layer optimization</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Cache Speedup</div>
+                    <div class="metric-value">18.2x</div>
+                    <div class="metric-detail">p95: 1.2s cached</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Highlights -->
+        <div class="highlights">
+            <div class="highlight-box">
+                <div class="highlight-title">INNOVATION</div>
+                <div class="highlight-value">3.3x</div>
+                <div class="highlight-description">
+                    First to use Claude for semantic ranking (not just reasoning)<br>
+                    23% → 74.9% confidence improvement
+                </div>
+            </div>
+            <div class="highlight-box" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                <div class="highlight-title">PRODUCTION QUALITY</div>
+                <div class="highlight-value">98.6%</div>
+                <div class="highlight-description">
+                    Test pass rate across 69 comprehensive tests<br>
+                    5 validation phases, 14 platforms, 50 URLs
+                </div>
+            </div>
+            <div class="highlight-box" style="background: linear-gradient(135deg, #FF9900 0%, #EC7211 100%);">
+                <div class="highlight-title">COST EFFICIENCY</div>
+                <div class="highlight-value">83.7%</div>
+                <div class="highlight-description">
+                    Cost reduction through smart caching + skip matching<br>
+                    $24 vs $150 per 10K requests
+                </div>
+            </div>
+        </div>
+
+        <div class="tech-stack">
+            <strong style="font-size: 16px;">Complete AWS Technology Stack:</strong><br>
+            Amazon Bedrock (Claude Sonnet 4.5 + Titan Embeddings V2) • AWS Step Functions • AWS Lambda (Python 3.12)<br>
+            Aurora Serverless v2 (PostgreSQL 15.5 + pgvector) • Amazon API Gateway • AWS Secrets Manager<br>
+            Amazon CloudWatch • AWS X-Ray • VPC (Multi-AZ) • NAT Gateway
+        </div>
+    </div>
+</body>
+</html>

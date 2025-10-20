@@ -1,0 +1,551 @@
+openapi: 3.0.3
+info:
+  title: AI-Powered Learning Path Matcher API
+  description: |
+    Autonomous AI agent that analyzes educational content URLs and intelligently matches them
+    to learning path categories using hybrid embedding/LLM reasoning with Amazon Bedrock.
+
+    Built for the AWS AI Agent Global Hackathon 2025.
+  version: 1.0.0
+  contact:
+    name: API Support
+    email: support@learning-matcher.example.com
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: https://api.learning-matcher.example.com/v1
+    description: Production API (deployed via API Gateway)
+  - url: http://localhost:3000/v1
+    description: Local development (SAM Local)
+
+security:
+  - ApiKeyAuth: []
+
+tags:
+  - name: Analysis
+    description: Content URL analysis and learning path matching
+  - name: Feedback
+    description: User feedback on match quality
+  - name: Health
+    description: API health and status checks
+
+paths:
+  /match:
+    post:
+      summary: Analyze URL and match to learning paths
+      description: |
+        Analyzes an educational content URL and returns top 3 learning path matches with
+        confidence scores and detailed reasoning. Uses 30-day intelligent caching.
+      operationId: matchContent
+      tags:
+        - Analysis
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MatchRequest'
+            examples:
+              basic:
+                summary: Basic URL analysis
+                value:
+                  url: "https://www.coursera.org/learn/machine-learning"
+              forceRefresh:
+                summary: Force cache refresh
+                value:
+                  url: "https://www.coursera.org/learn/machine-learning"
+                  force_refresh: true
+                  include_reasoning: true
+      responses:
+        '200':
+          description: Successful analysis
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MatchResponse'
+              examples:
+                cacheHit:
+                  summary: Cache hit (<500ms)
+                  value:
+                    request_id: "req_a3f8b2c1d4e5"
+                    url: "https://www.coursera.org/learn/machine-learning"
+                    metadata:
+                      title: "Machine Learning Specialization"
+                      author: "Andrew Ng"
+                      duration: "3 months"
+                      description: "Learn ML fundamentals from basics to advanced topics"
+                      topics: ["supervised learning", "neural networks", "ML algorithms"]
+                      content_type: "course"
+                      extraction_confidence: 0.92
+                    matches:
+                      - learning_path: "Mathematical Foundations for AI"
+                        confidence: 0.87
+                        reasoning: "Course covers linear algebra and optimization heavily used in ML"
+                        match_factors:
+                          semantic_similarity: 0.89
+                          keyword_overlap: 0.75
+                          topic_coverage: 0.92
+                      - learning_path: "Supervised Learning Foundations"
+                        confidence: 0.82
+                        reasoning: "Primary focus on supervised learning algorithms"
+                        match_factors:
+                          semantic_similarity: 0.85
+                          keyword_overlap: 0.80
+                          topic_coverage: 0.88
+                      - learning_path: "Neural Network Architecture Design"
+                        confidence: 0.76
+                        reasoning: "Covers neural networks as core component"
+                        match_factors:
+                          semantic_similarity: 0.78
+                          keyword_overlap: 0.70
+                          topic_coverage: 0.80
+                    cached: true
+                    cache_expires_at: "2025-11-14T20:15:30Z"
+                    processing_time_ms: 127
+                    original_processing_time_ms: 4327
+                cacheMiss:
+                  summary: Cache miss (<5s)
+                  value:
+                    request_id: "req_b9d2e4f7a1c3"
+                    url: "https://reactjs.org/docs/getting-started.html"
+                    metadata:
+                      title: "Getting Started - React"
+                      description: "A JavaScript library for building user interfaces"
+                      topics: ["react", "javascript", "frontend", "UI components"]
+                      content_type: "documentation"
+                      extraction_confidence: 0.88
+                    matches:
+                      - learning_path: "Frontend Development"
+                        confidence: 0.91
+                        reasoning: "Directly teaches React, a core frontend framework"
+                        match_factors:
+                          semantic_similarity: 0.93
+                          keyword_overlap: 0.85
+                          topic_coverage: 0.95
+                    cached: false
+                    processing_time_ms: 3842
+                lowConfidence:
+                  summary: Low confidence with new path suggestion
+                  value:
+                    request_id: "req_c7f3a8b2d5e1"
+                    url: "https://example.com/quantum-computing-blockchain"
+                    metadata:
+                      title: "Quantum Computing for Blockchain Applications"
+                      topics: ["quantum computing", "blockchain", "cryptography"]
+                      content_type: "article"
+                      extraction_confidence: 0.75
+                    matches:
+                      - learning_path: "Cybersecurity Threat Detection"
+                        confidence: 0.28
+                        reasoning: "Minimal overlap - only cryptography connection"
+                        match_factors:
+                          semantic_similarity: 0.32
+                          keyword_overlap: 0.15
+                          topic_coverage: 0.25
+                    suggested_new_path:
+                      name: "Quantum Computing Applications"
+                      reasoning: "No existing paths cover quantum computing topics adequately"
+                      extracted_topics: ["quantum algorithms", "quantum cryptography", "quantum blockchain"]
+                      confidence: 0.82
+                    cached: false
+                    processing_time_ms: 4521
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                invalidURL:
+                  summary: Invalid URL format
+                  value:
+                    error: "Invalid URL format"
+                    message: "URL must be a valid HTTP/HTTPS URL"
+                    request_id: "req_error_123"
+        '401':
+          description: Unauthorized - missing or invalid API key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '504':
+          description: Gateway timeout (>5s processing)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /feedback:
+    post:
+      summary: Submit feedback on match quality
+      description: |
+        Submit user feedback on whether a learning path match was helpful. Used for
+        continuous improvement and model refinement.
+      operationId: submitFeedback
+      tags:
+        - Feedback
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackRequest'
+            examples:
+              positive:
+                summary: Positive feedback
+                value:
+                  request_id: "req_a3f8b2c1d4e5"
+                  learning_path: "Mathematical Foundations for AI"
+                  was_helpful: true
+                  actual_engagement: "enrolled"
+                  user_rating: 5
+      responses:
+        '201':
+          description: Feedback recorded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeedbackResponse'
+        '400':
+          description: Invalid feedback data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /health:
+    get:
+      summary: API health check
+      description: Returns API status and version info
+      operationId: healthCheck
+      tags:
+        - Health
+      security: []  # No API key required
+      responses:
+        '200':
+          description: API is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: API key for authentication
+
+  schemas:
+    MatchRequest:
+      type: object
+      required:
+        - url
+      properties:
+        url:
+          type: string
+          format: uri
+          description: Educational content URL to analyze
+          example: "https://www.coursera.org/learn/machine-learning"
+        force_refresh:
+          type: boolean
+          default: false
+          description: Bypass cache and force re-analysis
+        include_reasoning:
+          type: boolean
+          default: true
+          description: Include detailed reasoning in response
+
+    MatchResponse:
+      type: object
+      required:
+        - request_id
+        - url
+        - metadata
+        - matches
+        - cached
+        - processing_time_ms
+      properties:
+        request_id:
+          type: string
+          description: Unique request identifier
+          example: "req_a3f8b2c1d4e5"
+        url:
+          type: string
+          format: uri
+          description: Analyzed URL
+        metadata:
+          $ref: '#/components/schemas/ContentMetadata'
+        matches:
+          type: array
+          description: Top 3 learning path matches (may be <3 if low confidence)
+          minItems: 0
+          maxItems: 3
+          items:
+            $ref: '#/components/schemas/Match'
+        suggested_new_path:
+          $ref: '#/components/schemas/SuggestedPath'
+          nullable: true
+          description: Suggested new learning path if no good matches (all confidence <0.3)
+        cached:
+          type: boolean
+          description: Was this result served from cache?
+        cache_expires_at:
+          type: string
+          format: date-time
+          description: When cached result expires (if cached=true)
+          nullable: true
+        processing_time_ms:
+          type: integer
+          description: Total processing time in milliseconds
+          example: 4327
+        original_processing_time_ms:
+          type: integer
+          description: Original processing time (if cached=true)
+          nullable: true
+
+    ContentMetadata:
+      type: object
+      required:
+        - title
+        - extraction_confidence
+      properties:
+        title:
+          type: string
+          description: Extracted content title
+          example: "Machine Learning Specialization"
+        author:
+          type: string
+          nullable: true
+          description: Content author/instructor
+          example: "Andrew Ng"
+        duration:
+          type: string
+          nullable: true
+          description: Estimated duration
+          example: "3 months"
+        description:
+          type: string
+          nullable: true
+          description: Content description
+        topics:
+          type: array
+          items:
+            type: string
+          description: Extracted topics/concepts
+          example: ["supervised learning", "neural networks", "ML algorithms"]
+        keywords:
+          type: array
+          items:
+            type: string
+          description: Extracted keywords
+        content_type:
+          type: string
+          enum: [course, video, article, tutorial, documentation]
+          description: Detected content type
+        difficulty_level:
+          type: string
+          enum: [beginner, intermediate, advanced]
+          nullable: true
+          description: Estimated difficulty level
+        language:
+          type: string
+          default: "en"
+          description: Content language code
+        extraction_confidence:
+          type: number
+          format: float
+          minimum: 0.0
+          maximum: 1.0
+          description: Confidence score for metadata extraction
+          example: 0.92
+
+    Match:
+      type: object
+      required:
+        - learning_path
+        - confidence
+        - reasoning
+        - match_factors
+      properties:
+        learning_path:
+          type: string
+          description: Matched learning path name
+          example: "Mathematical Foundations for AI"
+        confidence:
+          type: number
+          format: float
+          minimum: 0.0
+          maximum: 1.0
+          description: Confidence score for this match
+          example: 0.87
+        reasoning:
+          type: string
+          description: Detailed explanation of why this match was selected
+          example: "Course covers linear algebra and optimization heavily used in ML"
+        match_factors:
+          $ref: '#/components/schemas/MatchFactors'
+
+    MatchFactors:
+      type: object
+      required:
+        - semantic_similarity
+        - keyword_overlap
+        - topic_coverage
+      properties:
+        semantic_similarity:
+          type: number
+          format: float
+          minimum: 0.0
+          maximum: 1.0
+          description: Vector embedding similarity score
+          example: 0.89
+        keyword_overlap:
+          type: number
+          format: float
+          minimum: 0.0
+          maximum: 1.0
+          description: Keyword overlap score
+          example: 0.75
+        topic_coverage:
+          type: number
+          format: float
+          minimum: 0.0
+          maximum: 1.0
+          description: Percentage of learning path topics covered
+          example: 0.92
+
+    SuggestedPath:
+      type: object
+      required:
+        - name
+        - reasoning
+        - extracted_topics
+        - confidence
+      properties:
+        name:
+          type: string
+          description: Suggested new learning path name
+          example: "Quantum Computing Applications"
+        reasoning:
+          type: string
+          description: Why this new path is needed
+          example: "No existing paths cover quantum computing topics adequately"
+        extracted_topics:
+          type: array
+          items:
+            type: string
+          description: Topics that would belong to this new path
+          example: ["quantum algorithms", "quantum cryptography", "quantum blockchain"]
+        confidence:
+          type: number
+          format: float
+          minimum: 0.0
+          maximum: 1.0
+          description: Confidence in suggestion
+          example: 0.82
+
+    FeedbackRequest:
+      type: object
+      required:
+        - request_id
+        - learning_path
+      properties:
+        request_id:
+          type: string
+          description: Request ID from original match response
+          example: "req_a3f8b2c1d4e5"
+        learning_path:
+          type: string
+          description: Learning path that received feedback
+          example: "Mathematical Foundations for AI"
+        was_helpful:
+          type: boolean
+          nullable: true
+          description: Was this match helpful?
+        actual_engagement:
+          type: string
+          enum: [enrolled, bookmarked, dismissed, completed, shared]
+          nullable: true
+          description: What action did the user take?
+        user_rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          nullable: true
+          description: 1-5 star rating
+
+    FeedbackResponse:
+      type: object
+      required:
+        - feedback_id
+        - message
+      properties:
+        feedback_id:
+          type: string
+          format: uuid
+          description: Unique feedback record ID
+        message:
+          type: string
+          example: "Feedback recorded successfully"
+
+    HealthResponse:
+      type: object
+      required:
+        - status
+        - version
+      properties:
+        status:
+          type: string
+          enum: [healthy, degraded]
+          description: API health status
+        version:
+          type: string
+          description: API version
+          example: "1.0.0"
+        timestamp:
+          type: string
+          format: date-time
+          description: Current server timestamp
+        region:
+          type: string
+          description: AWS region
+          example: "us-east-1"
+
+    Error:
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          description: Error type
+          example: "ValidationError"
+        message:
+          type: string
+          description: Human-readable error message
+          example: "Invalid URL format"
+        request_id:
+          type: string
+          nullable: true
+          description: Request ID if available
+        details:
+          type: object
+          nullable: true
+          description: Additional error details

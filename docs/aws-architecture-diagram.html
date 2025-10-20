@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS AI Agent Architecture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #FF9900;
+        }
+        
+        .header h1 {
+            color: #232F3E;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .header h2 {
+            color: #666;
+            font-size: 18px;
+            font-weight: normal;
+        }
+        
+        .architecture {
+            position: relative;
+            padding: 20px;
+        }
+        
+        .component {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 10px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .component:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .client {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            max-width: 300px;
+            margin: 0 auto 20px;
+        }
+        
+        .aws-cloud {
+            border: 3px dashed #FF9900;
+            background: #FFF8F0;
+            padding: 30px;
+            border-radius: 12px;
+            position: relative;
+        }
+        
+        .aws-badge {
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #FF9900;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .api-gateway {
+            background: linear-gradient(135deg, #E94E77 0%, #D64078 100%);
+            color: white;
+            max-width: 400px;
+            margin: 0 auto 20px;
+        }
+        
+        .lambda {
+            background: linear-gradient(135deg, #FF9900 0%, #EC7211 100%);
+            color: white;
+            max-width: 400px;
+            margin: 0 auto 20px;
+        }
+        
+        .step-functions {
+            background: linear-gradient(135deg, #D65DBE 0%, #C74AB4 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .step {
+            background: white;
+            color: #232F3E;
+            border-radius: 8px;
+            padding: 15px;
+            border-left: 4px solid #FF9900;
+        }
+        
+        .step h4 {
+            color: #FF9900;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .step-detail {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .service {
+            background: #E8F4F8;
+            border-left: 4px solid #00A8E1;
+            padding: 8px 12px;
+            margin: 8px 0;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        
+        .bedrock {
+            background: #FFF4E6;
+            border-left: 4px solid #FF9900;
+        }
+        
+        .aurora {
+            background: #E6F7FF;
+            border-left: 4px solid #0073BB;
+        }
+        
+        .metrics {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        
+        .metrics h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .metric-item {
+            background: rgba(255,255,255,0.2);
+            padding: 12px;
+            border-radius: 6px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .metric-label {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 4px;
+        }
+        
+        .metric-value {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .supporting-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .support-service {
+            background: #F0F0F0;
+            border: 2px solid #666;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .arrow {
+            text-align: center;
+            color: #FF9900;
+            font-size: 24px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        .tech-stack {
+            background: #232F3E;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        
+        .formula {
+            background: #FFF9E6;
+            border: 2px solid #FFD700;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 8px;
+            font-weight: bold;
+            color: #D4AF37;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏗️ AWS AI Agent Architecture</h1>
+            <h2>Learning Path Matcher - Hackathon 2025</h2>
+        </div>
+        
+        <div class="architecture">
+            <div class="component client">
+                <h3>👤 User/Client</h3>
+                <p style="font-size: 14px; margin-top: 8px;">HTTP/REST API Request</p>
+            </div>
+            
+            <div class="arrow">↓</div>
+            
+            <div class="aws-cloud">
+                <div class="aws-badge">☁️ AWS CLOUD</div>
+                
+                <div class="component api-gateway">
+                    <h3>🌐 Amazon API Gateway</h3>
+                    <div style="font-size: 14px; margin-top: 8px;">
+                        <div>REST API</div>
+                        <div>POST /match</div>
+                        <div>POST /feedback</div>
+                        <div>GET /health</div>
+                    </div>
+                </div>
+                
+                <div class="arrow">↓</div>
+                
+                <div class="component lambda">
+                    <h3>⚡ AWS Lambda - API Handler</h3>
+                    <div style="font-size: 14px; margin-top: 8px;">
+                        <div>Python 3.12 Runtime</div>
+                        <div>• Validate URL</div>
+                        <div>• Generate request_id</div>
+                        <div>• Record metrics</div>
+                    </div>
+                </div>
+                
+                <div class="arrow">↓</div>
+                
+                <div class="step-functions">
+                    <h3 style="margin-bottom: 15px; font-size: 20px;">🔄 AWS Step Functions - Express Workflow</h3>
+                    
+                    <div class="workflow-steps">
+                        <div class="step">
+                            <h4>STEP 1: Cache Checker</h4>
+                            <div class="step-detail">
+                                <div>⚡ Lambda: Cache Check</div>
+                                <div class="service aurora" style="margin-top: 8px;">
+                                    <strong>Aurora PostgreSQL</strong><br>
+                                    + pgvector<br>
+                                    Query: content_cache by URL<br>
+                                    30-day TTL
+                                </div>
+                                <div style="margin-top: 8px; font-weight: bold; color: #11998e;">
+                                    ✓ If found: Return (18.2x faster)<br>
+                                    ✗ If not: Continue →
+                                </div>
+                                <div style="margin-top: 8px; font-size: 11px; color: #666;">
+                                    75% hit rate
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <h4>STEP 2: Content Analyzer</h4>
+                            <div class="step-detail">
+                                <div>⚡ Lambda: Content Analyzer</div>
+                                <div class="service bedrock" style="margin-top: 8px;">
+                                    <strong>Amazon Bedrock</strong><br>
+                                    Claude Sonnet 4.5
+                                </div>
+                                <div style="margin-top: 8px;">
+                                    <strong>Extract:</strong><br>
+                                    • Title & Topics<br>
+                                    • Keywords<br>
+                                    • Confidence (0.0-1.0)
+                                </div>
+                                <div style="margin-top: 8px; font-weight: bold; color: #E94E77;">
+                                    If confidence < 0.3:<br>
+                                    Skip matching →
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <h4>STEP 3: Hybrid Matcher</h4>
+                            <div class="step-detail">
+                                <div>⚡ Lambda: Hybrid Matcher</div>
+                                <div class="service bedrock" style="margin-top: 8px;">
+                                    <strong>Bedrock Titan V2</strong><br>
+                                    1024-dim embeddings
+                                </div>
+                                <div class="service aurora" style="margin-top: 8px;">
+                                    <strong>Aurora PostgreSQL</strong><br>
+                                    hybrid_match()<br>
+                                    HNSW index<br>
+                                    → Top 10 candidates
+                                </div>
+                                <div class="service bedrock" style="margin-top: 8px;">
+                                    <strong>Claude Sonnet 4.5</strong><br>
+                                    Semantic Ranking<br>
+                                    → Top 3 + reasoning
+                                </div>
+                                <div class="formula" style="font-size: 12px;">
+                                    Score = 70% Claude + 15% Vector + 15% Keyword
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <h4>STEP 4: Cache Saver</h4>
+                            <div class="step-detail">
+                                <div>⚡ Lambda: Cache Save</div>
+                                <div class="service aurora" style="margin-top: 8px;">
+                                    <strong>Aurora PostgreSQL</strong><br>
+                                    content_cache table
+                                </div>
+                                <div style="margin-top: 8px;">
+                                    <strong>Store:</strong><br>
+                                    • Top 3 matches<br>
+                                    • Confidence scores<br>
+                                    • Reasoning<br>
+                                    • Metadata
+                                </div>
+                                <div style="margin-top: 8px; font-size: 11px; color: #666;">
+                                    30-day expiration<br>
+                                    Enables 18.2x speedup
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="arrow">↓</div>
+                
+                <div class="component" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white; max-width: 500px; margin: 20px auto;">
+                    <h3>📤 JSON Response</h3>
+                    <div style="font-size: 14px; margin-top: 8px;">
+                        <div>✓ Top 3 matches with confidence scores</div>
+                        <div>✓ Specific reasoning for each match</div>
+                        <div>✓ Match factors breakdown</div>
+                        <div>✓ Processing time metrics</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <h3 style="color: #232F3E; margin-bottom: 15px; text-align: center;">🛠️ Supporting AWS Services</h3>
+                    <div class="supporting-services">
+                        <div class="support-service">
+                            <div style="font-size: 24px; margin-bottom: 8px;">🔐</div>
+                            <strong>AWS Secrets Manager</strong>
+                            <div style="font-size: 12px; margin-top: 8px; color: #666;">
+                                • DB credentials<br>
+                                • Secure storage
+                            </div>
+                        </div>
+                        <div class="support-service">
+                            <div style="font-size: 24px; margin-bottom: 8px;">📊</div>
+                            <strong>Amazon CloudWatch</strong>
+                            <div style="font-size: 12px; margin-top: 8px; color: #666;">
+                                • Logs & Metrics<br>
+                                • Dashboards & Alarms
+                            </div>
+                        </div>
+                        <div class="support-service">
+                            <div style="font-size: 24px; margin-bottom: 8px;">🔍</div>
+                            <strong>AWS X-Ray</strong>
+                            <div style="font-size: 12px; margin-top: 8px; color: #666;">
+                                • Distributed tracing<br>
+                                • Performance monitoring
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="metrics">
+            <h3>📈 Production-Validated Key Metrics (50-URL Extended Validation)</h3>
+            <div class="metric-grid">
+                <div class="metric-item">
+                    <div class="metric-label">Test Pass Rate</div>
+                    <div class="metric-value">98.6%</div>
+                    <div style="font-size: 11px; margin-top: 4px;">68/69 tests</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Success Rate</div>
+                    <div class="metric-value">78%</div>
+                    <div style="font-size: 11px; margin-top: 4px;">39/50 URLs</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Avg Confidence</div>
+                    <div class="metric-value">74.9%</div>
+                    <div style="font-size: 11px; margin-top: 4px;">50 URLs tested</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Platforms</div>
+                    <div class="metric-value">14</div>
+                    <div style="font-size: 11px; margin-top: 4px;">validated</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Cost Reduction</div>
+                    <div class="metric-value">83.7%</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Cache Hit Rate</div>
+                    <div class="metric-value">75%</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Cache Speedup</div>
+                    <div class="metric-value">18.2x</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Error Handling</div>
+                    <div class="metric-value">100%</div>
+                    <div style="font-size: 11px; margin-top: 4px;">coverage</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Response Time (p95)</div>
+                    <div class="metric-value">1.2s</div>
+                    <div style="font-size: 11px; margin-top: 4px;">cached</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tech-stack">
+            <strong>Technology Stack:</strong><br>
+            Amazon Bedrock • Claude Sonnet 4.5 • Titan Embeddings V2 • AWS Step Functions • AWS Lambda<br>
+            Aurora Serverless v2 • PostgreSQL 15.5 • pgvector • HNSW Index • CloudWatch • X-Ray • Secrets Manager
+        </div>
+    </div>
+</body>
+</html>
