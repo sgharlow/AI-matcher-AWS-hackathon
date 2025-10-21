@@ -9,6 +9,7 @@ Before recording, ensure you have these 3 HTML files ready:
 3. **architecture-landscape.html** - System architecture and AWS services
 
 **Screenshots exported:**
+
 - ✅ docs/learning-paths-overview.png
 - ✅ docs/claude-innovation-diagram.png
 - ✅ docs/architecture-diagram.png
@@ -79,6 +80,7 @@ curl https://58k6czfcq7.execute-api.us-east-1.amazonaws.com/v1/health
 "Let's see it in action. First, a health check confirms the API is running."
 
 **[Screen: Show JSON response]**
+
 ```json
 {
   "status": "healthy",
@@ -103,6 +105,7 @@ curl -X POST https://58k6czfcq7.execute-api.us-east-1.amazonaws.com/v1/match \
 **[Screen: Response appears quickly - highlight these fields]**
 
 **Key Response Fields to Highlight:**
+
 - `"cached": true` - Retrieved from cache
 - `"extraction_confidence": 0.95` - Excellent quality content
 - `"processing_time_ms": 240` - Ultra-fast cache hit (0.24 seconds)
@@ -122,6 +125,7 @@ The match factors show the Claude semantic score is 95%, combined with 31% vecto
 **[Show all 3 matches briefly]**
 
 **Expected Matches:**
+
 1. Python Programming for Machine Learning - 73%
 2. Variational Autoencoders and Generative Models - 61%
 3. Video Generation and Manipulation - 59%
@@ -146,6 +150,7 @@ Overall: 98.6% test pass rate - 68 out of 69 tests passing."
 **[Optional: Briefly show learning-paths-showcase.html highlighting "22 Paths Matched (50-URL Test)"]**
 
 **Key Metrics:**
+
 - Test Pass Rate: 98.6% (68/69 tests)
 - Success Rate: 78% (39/50 URLs)
 - Average Confidence: 74.9%
@@ -200,7 +205,6 @@ AI-Powered Learning Path Matcher
 🌐 159 Learning Paths | 14 Platforms Validated
 
 Live API: https://58k6czfcq7.execute-api.us-east-1.amazonaws.com/v1
-GitHub: https://github.com/sgharlow/AI-matcher-AWS-hackathon
 
 Built with Amazon Bedrock
 AWS AI Agent Global Hackathon 2025
@@ -215,6 +219,7 @@ AWS AI Agent Global Hackathon 2025
 ### **Screen Recording Setup**
 
 1. **Terminal**: Use a clean, high-contrast theme
+   
    - Recommended: VS Code integrated terminal or Windows Terminal
    - Font size: At least 16pt for readability
    - Clear any sensitive info from prompt
@@ -231,20 +236,24 @@ AWS AI Agent Global Hackathon 2025
 You have 3 presentation-ready HTML files:
 
 1. **learning-paths-showcase.html** (0:00-0:20)
+   
    - Shows 159 learning paths organized in categories
    - Includes stats dashboard (159 paths, 22 matched, etc.)
 
 2. **claude-innovation-landscape.html** (0:20-0:50)
+   
    - Side-by-side comparison: Traditional (23%) vs Innovation (74.9%)
    - 3-step workflow visualization
    - Real example with PyTorch tutorial
 
 3. **architecture-landscape.html** (0:50-1:10)
+   
    - 4-step AWS workflow with Step Functions
    - All AWS services labeled
    - Metrics dashboard at bottom
 
 **To display during recording:**
+
 - Double-click HTML file → Opens in default browser
 - Press F11 for fullscreen mode
 - Easy to switch between files during recording
@@ -252,16 +261,19 @@ You have 3 presentation-ready HTML files:
 ### **Tools Recommended**
 
 **Screen Recording:**
+
 - **Windows**: OBS Studio (free) or Camtasia
 - **Mac**: QuickTime Player (built-in) or OBS Studio (free)
 - **Linux**: OBS Studio or SimpleScreenRecorder
 
 **Video Editing:**
+
 - **Simple**: Windows Video Editor, iMovie (Mac)
 - **Advanced**: DaVinci Resolve (free, professional)
 - **Online**: Kapwing, Clipchamp
 
 **Voiceover:**
+
 - Record in a quiet room
 - Use a decent microphone (even earbuds with mic are fine)
 - Stand ~6 inches from mic
@@ -283,6 +295,7 @@ You have 3 presentation-ready HTML files:
 - [ ] **Prepare closing slide** - Have final text ready (can be simple text editor)
 
 **Terminal Commands Ready:**
+
 ```bash
 # Command 1 (verified ✅)
 curl https://58k6czfcq7.execute-api.us-east-1.amazonaws.com/v1/health
@@ -294,6 +307,7 @@ curl -X POST https://58k6czfcq7.execute-api.us-east-1.amazonaws.com/v1/match \
 ```
 
 **Files to Have Open:**
+
 - learning-paths-showcase.html (in browser tab 1)
 - claude-innovation-landscape.html (in browser tab 2)
 - architecture-landscape.html (in browser tab 3)
@@ -305,21 +319,22 @@ curl -X POST https://58k6czfcq7.execute-api.us-east-1.amazonaws.com/v1/match \
 ### **Alternative: AI Voiceover**
 
 If you're not comfortable with voiceover, use AI text-to-speech:
+
 - **ElevenLabs**: Most natural AI voices (free tier available)
 - **Amazon Polly**: AWS-native option
 - **Google Cloud Text-to-Speech**: High quality
 
 ### **Pacing Guide**
 
-| Section | Duration | Key Points | WPM |
-|---------|----------|------------|-----|
-| Opening + Database | 20s | 159 paths, semantic gap problem | 165 |
-| Innovation | 30s | 23% → 74.9%, Claude semantic ranking | 160 |
-| Architecture | 20s | 4-step workflow, AWS services | 160 |
-| Live Demo | 40s | Health check, match request, results | 165 |
-| Quality Metrics | 30s | 98.6% tests, 5 phases, 14 platforms | 160 |
-| Cost + Closing | 20s | 83.7% reduction, impact statement | 165 |
-| **Total** | **2:40** | **~440 words** | **165 avg** |
+| Section            | Duration | Key Points                           | WPM         |
+| ------------------ | -------- | ------------------------------------ | ----------- |
+| Opening + Database | 20s      | 159 paths, semantic gap problem      | 165         |
+| Innovation         | 30s      | 23% → 74.9%, Claude semantic ranking | 160         |
+| Architecture       | 20s      | 4-step workflow, AWS services        | 160         |
+| Live Demo          | 40s      | Health check, match request, results | 165         |
+| Quality Metrics    | 30s      | 98.6% tests, 5 phases, 14 platforms  | 160         |
+| Cost + Closing     | 20s      | 83.7% reduction, impact statement    | 165         |
+| **Total**          | **2:40** | **~440 words**                       | **165 avg** |
 
 **Tip:** Record at 160-170 words per minute for clear, professional pacing.
 
@@ -330,6 +345,7 @@ If you're not comfortable with voiceover, use AI text-to-speech:
 For judges evaluating on:
 
 ### **1. Technical Execution (50%)**
+
 - ✅ "98.6% test pass rate with 69 comprehensive tests across 5 phases"
 - ✅ "Step Functions orchestrating serverless architecture with 4 intelligent steps"
 - ✅ "100% error handling coverage across 8 failure scenarios"
@@ -337,6 +353,7 @@ For judges evaluating on:
 - ✅ "Aurora PostgreSQL with pgvector HNSW indexing for <100ms vector search"
 
 ### **2. Value/Impact (20%)**
+
 - ✅ "Solves real problem for millions of online learners navigating 159+ learning paths"
 - ✅ "83.7% cost reduction validated with real AWS Bedrock pricing"
 - ✅ "Production-ready with 78% success rate on diverse educational content"
@@ -344,6 +361,7 @@ For judges evaluating on:
 - ✅ "18.2x speedup through intelligent caching"
 
 ### **3. Creativity (10%)**
+
 - ✅ "Novel use of Claude for semantic **ranking**, not just reasoning"
 - ✅ "3.3x improvement - from 23% to 74.9% average confidence"
 - ✅ "Two-layer optimization strategy: caching + skip matching"
@@ -354,6 +372,7 @@ For judges evaluating on:
 ## 📝 **QUICK REFERENCE - RECORDING FLOW**
 
 **Timeline:**
+
 1. **[0:00-0:20]** Show `learning-paths-showcase.html` → Explain problem
 2. **[0:20-0:50]** Show `claude-innovation-landscape.html` → Explain innovation
 3. **[0:50-1:10]** Show `architecture-landscape.html` → Explain architecture
@@ -362,6 +381,7 @@ For judges evaluating on:
 6. **[2:20-3:00]** Show closing slide → Final impact statement
 
 **Commands to Run (in order):**
+
 ```bash
 # 1. Health check
 curl https://58k6czfcq7.execute-api.us-east-1.amazonaws.com/v1/health
@@ -373,6 +393,7 @@ curl -X POST https://58k6czfcq7.execute-api.us-east-1.amazonaws.com/v1/match \
 ```
 
 **Files to Have Open:**
+
 1. Browser Tab 1: `learning-paths-showcase.html`
 2. Browser Tab 2: `claude-innovation-landscape.html`
 3. Browser Tab 3: `architecture-landscape.html`
@@ -384,6 +405,7 @@ curl -X POST https://58k6czfcq7.execute-api.us-east-1.amazonaws.com/v1/match \
 ## 🎬 **YOU'RE READY TO RECORD!**
 
 **Everything is set up:**
+
 - ✅ 3 presentation-ready HTML files created
 - ✅ Terminal commands verified working
 - ✅ API tested and healthy
@@ -397,14 +419,18 @@ curl -X POST https://58k6czfcq7.execute-api.us-east-1.amazonaws.com/v1/match \
 ## 📌 **OPTIONAL: Script Variations**
 
 ### **Shorter Version (90 seconds)**
+
 If you need a condensed version:
+
 - Cut opening to 10s (just mention 159 paths)
 - Show innovation diagram for 20s
 - Skip architecture, go straight to demo (30s)
 - Combine metrics + closing (30s)
 
 ### **Longer Version (4-5 minutes)**
+
 If you want more detail:
+
 - Add error handling demo (invalid URL)
 - Show skip matching feature (low-quality content)
 - Include learning-paths-showcase.html in more detail

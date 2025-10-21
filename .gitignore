@@ -129,3 +129,14 @@ lambdas/*/bin/
 
 # CDK asset bundling output (duplicates lambda dependencies)
 infrastructure/cdk.out/asset.*/
+
+# Internal/private documentation (not for public release)
+docs/FINAL_SUBMISSION_STRATEGY.md
+docs/short-demo-script.md
+docs/video-script.md
+docs/current.md
+docs/submission-info.md
+docs/PRE_SUBMISSION_CHECKLIST.md
+
+# Analytics data
+.analytics/
