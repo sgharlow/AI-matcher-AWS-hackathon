@@ -205,6 +205,7 @@ AI-Powered Learning Path Matcher
 🌐 159 Learning Paths | 14 Platforms Validated
 
 Live API: https://58k6czfcq7.execute-api.us-east-1.amazonaws.com/v1
+GitHub: https://github.com/sgharlow/AI-matcher-AWS-hackathon
 
 Built with Amazon Bedrock
 AWS AI Agent Global Hackathon 2025
