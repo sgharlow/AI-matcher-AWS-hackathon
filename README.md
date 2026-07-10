@@ -1,5 +1,9 @@
 # AI-Powered Learning Path Matcher
 
+[![Skill Crossroads](https://skillcrossroads.com/api/badge/sgharlow/AI-matcher-AWS-hackathon.svg)](https://skillcrossroads.com/s/sgharlow/AI-matcher-AWS-hackathon)
+
+Claude Code artifacts graded by [Skill Crossroads](https://skillcrossroads.com) — click the badge for the evidence-cited scorecard.
+
 **AWS AI Agent Global Hackathon 2025** 🏆
 
 An autonomous AI agent that analyzes educational content URLs and intelligently matches them to learning paths using **Claude Sonnet 4.5 semantic scoring**, Titan embeddings, and PostgreSQL vector search with 30-day intelligent caching.
